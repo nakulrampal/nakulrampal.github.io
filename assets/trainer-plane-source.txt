@@ -1,0 +1,7 @@
+Asset: images/trainer-plane.webp
+Generated with the built-in image generation tool, December 1, 2026.
+Transparent background; resized and encoded as WebP for the website.
+The small hobby-link icon remains the licensed Lucide plane icon.
+
+Generation prompt:
+Use case: product-mockup. Asset type: transparent cutout sprite for a small aircraft fly-by animation on a personal website. Generate one realistic single-engine high-wing propeller training airplane in level flight, nose pointing directly RIGHT, tail to the LEFT, viewed from the side and slightly above so the wings, cockpit glazing, fuselage, tail, small landing gear and a subtle propeller motion blur are recognizable. White painted metal, restrained charcoal trim, realistic proportions and natural soft daylight. Photorealistic miniature aircraft cutout, not an outline icon, not a cartoon or toy. Entire aircraft including wing tips and propeller must be visible. Wide landscape composition, plane fills roughly 90 percent of image width with only a small transparent margin; intended to remain recognizable at about 112 pixels wide. Actual transparent background, no sky, no ground, no backdrop, no cast shadow outside the airplane, no text, no logos, no registration numbers, no banner or towline. Only the airplane.

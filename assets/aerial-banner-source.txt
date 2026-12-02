@@ -1,0 +1,18 @@
+Asset: images/aerial-fabric-banner.webp
+Generated with the built-in image generation tool, December 2, 2026.
+Transparent background; trimmed and encoded as WebP for the website.
+Text is part of the fabric image so the painted lettering follows its folds.
+
+Construction references:
+https://trafficdisplays.com/aerial-advertising-page/
+https://www.flysigns.com/aerial-billboard-manufacturing.php
+
+Generation prompt:
+Use case: product-mockup.
+Asset type: photorealistic transparent cutout sprite of a real airplane-towed aerial advertising fabric banner, for a small website animation.
+Primary request: One long horizontal rectangular white lightweight ripstop nylon banner in flight, seen nearly straight-on from the side, pulled toward the RIGHT. The RIGHT short leading edge is held straight by a very slender vertical fiberglass spar inside a reinforced sewn sleeve, with small eyelets near the top and bottom. The free trailing LEFT edge is rectangular, subtly fluttering, not a swallowtail. Natural shallow waves and slightly uneven top and bottom edges, realistic fabric tension radiating from the leading edge, delicate weave, modest sunlight translucency, subtle creases, double stitched perimeter hems. Use only gentle wind-shaped folds, not deep curtain folds.
+Text (verbatim): "I am learning how to fly"
+Lettering: large hand-stenciled dark charcoal uppercase spray-painted lettering across the cloth in a single centered horizontal line, exactly I AM LEARNING HOW TO FLY, legible at small size. Ink follows the fabric folds and absorbs into the weave, slight organic overspray but not damaged or heavily distressed.
+Composition/framing: Very wide slim strip, banner aspect ratio about 5.2:1. Entire banner visible with only a small transparent margin on every side, aligned horizontally. No tow rope (added separately in code), no plane, no sky, no ground, no pole outside the sleeve, no shadow outside the fabric, no mockup background, no checkerboard.
+Style/medium: realistic product photograph of actual aerial banner material and construction, not vector art, not a UI label, not paper, not shiny vinyl, not a flag with a pointed end, not a framed sign.
+Constraints: Actual transparent background; preserve fine fabric edge details. Only the banner. All words clearly visible without occlusion.

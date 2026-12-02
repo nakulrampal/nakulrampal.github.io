@@ -93,7 +93,10 @@
     }
     </script>
     <link rel="stylesheet" href="css/bootstrap.min.css" media="screen">
-    <link rel="stylesheet" type="text/css" media="screen,print" href="css/style.css?v=20261121d" />
+    <link rel="stylesheet" type="text/css" media="screen,print" href="css/style.css?v=20261202i" />
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" media="screen">
+    <script defer src="js/travel-map.js?v=20261201b"></script>
+    <script defer src="js/flying-hobby.js?v=20261202c"></script>
 	<link rel="icon" type="image/jpeg" href="./images/profile-picture-latest.jpg">
 </head>
 
@@ -572,13 +575,25 @@ document.addEventListener("DOMContentLoaded", function () {
 </style>
 
 <body>
+<svg class="photo-color-effects" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter id="photo-golden-hour" color-interpolation-filters="sRGB">
+            <feComponentTransfer>
+                <feFuncR type="table" tableValues="0 0.12 0.27 0.44 0.60 0.74 0.85 0.93 0.98 1 1" />
+                <feFuncG type="table" tableValues="0 0.09 0.18 0.27 0.36 0.46 0.56 0.66 0.76 0.87 0.98" />
+                <feFuncB type="table" tableValues="0 0.075 0.15 0.225 0.30 0.38 0.46 0.54 0.63 0.74 0.86" />
+            </feComponentTransfer>
+        </filter>
+    </defs>
+</svg>
 <a class="skip-link" href="#bio">Skip to main content</a>
 <div class="container page">
 
 <header class="row profile-header">
 <div class="col-sm-5 col-md-4">
-<a href="photo.png">
-<img class="img-responsive profile-photo" src="./images/profile-picture-latest.jpg" alt="Nakul Rampal, BIDMaP Fellow at UC Berkeley working on AI, chemistry, materials science, and self-driving labs"/>
+<a class="profile-photo-link" href="images/flying-original.png" aria-label="View Nakul Rampal's original flying photo">
+<img class="img-responsive profile-photo" src="./images/profile-picture-latest.jpg" width="260" height="260" alt="Nakul Rampal, BIDMaP Fellow at UC Berkeley working on AI, chemistry, materials science, and self-driving labs"/>
+<img class="profile-photo profile-photo-flying" src="images/flying-original.png" width="1170" height="1411" alt="" aria-hidden="true" decoding="async"/>
 </a>
 </div>
 
@@ -610,6 +625,18 @@ document.addEventListener("DOMContentLoaded", function () {
 <b>Current Research Interests</b>:<br>
 <span style="font-size: 17px">I am an early-career researcher working at the forefront of AI for science, at the intersection of AI and chemistry/materials science. I develop LLMs, AI agents, agent harnesses, alignment methods, datasets, benchmarks, and evaluation frameworks for scientific discovery. I also have experience building self-driving labs, where automated synthesis and characterization are integrated with AI systems that interact with the physical world.</span>
     <br>
+</p>
+<p class="travel-fact">
+    <button id="travel-trigger" class="travel-trigger" type="button" aria-haspopup="dialog" aria-controls="travel-dialog" hidden>
+        <img src="assets/vendor/lucide/earth.svg" width="18" height="18" alt="">
+        <span>Fun fact: places I've been</span>
+    </button>
+    <span class="hobby-fact">Current hobby:
+        <button id="flying-trigger" class="flying-trigger" type="button" aria-label="Flying: I am learning how to fly" hidden>
+            <img src="assets/vendor/lucide/plane.svg" width="18" height="18" alt="">
+            <span>flying</span>
+        </button>
+    </span>
 </p>
 <div class="latest-updates">
     <b>Latest updates</b>
@@ -1323,6 +1350,36 @@ function googleTranslateElementInit() {
 
 </main>
 
+<dialog id="travel-dialog" class="travel-dialog" aria-labelledby="travel-title">
+    <header class="travel-dialog-header">
+        <div>
+            <h2 id="travel-title">Places I've been</h2>
+        </div>
+        <label class="travel-place-picker">
+            <span class="sr-only">Choose a place</span>
+            <select id="travel-place-picker" disabled>
+                <option value="">All places</option>
+            </select>
+        </label>
+        <div class="travel-dialog-actions">
+            <button id="travel-world" class="travel-icon-button" type="button" title="View whole world" aria-label="View whole world" disabled>
+                <img src="assets/vendor/lucide/earth.svg" width="20" height="20" alt="">
+            </button>
+            <button id="travel-close" class="travel-icon-button" type="button" title="Close travel map" aria-label="Close travel map" autofocus>
+                <img src="assets/vendor/lucide/x.svg" width="20" height="20" alt="">
+            </button>
+        </div>
+    </header>
+    <div class="travel-dialog-body">
+        <div class="travel-map-panel">
+            <div id="travel-map" class="travel-map" role="region" aria-label="World map of places I've been" aria-busy="true"></div>
+            <div id="travel-map-status" class="travel-map-status" role="status">Loading map...</div>
+            <button id="travel-retry" class="travel-retry" type="button" hidden>Retry map</button>
+            <output id="travel-selected" class="sr-only" aria-live="polite">All places</output>
+        </div>
+    </div>
+</dialog>
+
     <details class="footer-changelog">
         <summary>Changelog</summary>
         <ul class="changelog-list">
@@ -1335,8 +1392,16 @@ function googleTranslateElementInit() {
         </ul>
     </details>
     <p class="llm-statement">LLM usage statement: I use Codex to maintain and update this website.</p>
-    <p style="text-align:center">Last update: 21<sup>st</sup> November, 2026. Template adapted (with permission) from <a href=https://www.cs.princeton.edu/~hy2/>Huacheng Yu</a>'s.</p>
+    <p style="text-align:center">Last update: 2<sup>nd</sup> December, 2026. Template adapted (with permission) from <a href=https://www.cs.princeton.edu/~hy2/>Huacheng Yu</a>'s.</p>
     <br>
+</div>
+<div id="hobby-flight" class="hobby-flight" aria-hidden="true" hidden>
+    <div class="flight-clouds" hidden></div>
+    <div class="flight-rig">
+        <span class="flight-banner"><img class="flight-banner-fabric" src="images/aerial-fabric-banner.webp" width="1024" height="171" alt=""><canvas class="flight-banner-ripple" aria-hidden="true" hidden></canvas><span class="sr-only">I am learning how to fly</span></span>
+        <span class="flight-tow"></span>
+        <img class="flight-plane" src="images/trainer-plane.webp" width="128" height="64" alt="">
+    </div>
 </div>
 </body>
 </html>

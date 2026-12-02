@@ -1,0 +1,29 @@
+Generated with the built-in image generation tool, December 2, 2026.
+New assets:
+images/flight-sky.webp (1672 x 941; opaque photographic-style sky)
+images/flight-cirrus.webp (1000 x 302; transparent cirrus)
+images/flight-stratocumulus.webp (1000 x 200; transparent cloud bank)
+Original cumulus asset remains images/flight-cloud.webp.
+All files are optimized WebP; the transparent sprites retain their alpha.
+These assets are used only in the temporary fly-by, never in the user's portrait.
+
+Sky generation prompt:
+Use case: photorealistic-natural.
+Asset type: full-screen photographic sky background for a brief small-airplane fly-by animation.
+Primary request: A genuinely natural fair-weather sky seen from a small aircraft at modest altitude, with convincing atmospheric depth. Upper sky is clean soft blue with a few very delicate feathered cirrus streaks. Mid-distance has irregularly spaced small sunlit cumulus clouds and open blue gaps. Lower part has a distant, softly hazed stratocumulus bank, with one or two larger soft clouds near the bottom corners. Natural asymmetry and varied scale, no repeating shapes, no orderly rows, no cloud wallpaper.
+Composition: landscape wide photographic plate, view directed slightly upward so the entire image is sky, no earth or sea. Broad clear central airspace for a small plane and banner to travel left to right. Keep enough texture at top and bottom to work when center-cropped to a tall mobile screen. Lighting: soft late-afternoon daylight from upper right, restrained warm-white highlights, cool soft shadows, very subtle atmospheric haze. Natural photographic dynamic range and true cloud texture.
+Avoid: dramatic storm clouds, orange sunset, visible sun disk, orbs, lens flare, bokeh, painted/illustrated clouds, over-sharpening, artificial HDR, text, airplanes, horizon lines, ground, mountains, buildings, borders. Opaque image, not transparent.
+
+Cirrus generation prompt:
+Use case: photorealistic-natural.
+Asset type: transparent photographic cirrus cloud sprite for layered sky animation.
+Primary request: A single loose formation of high-altitude cirrus clouds: delicate, very thin white ice-crystal filaments stretched diagonally by the wind, wispy featherlike hooks and gently swept tails. Extremely airy and translucent, irregular asymmetrical natural shape, no solid cumulus puffs. Real photograph of cirrus, not smoke or brush strokes.
+Composition: wide horizontal cutout with all wisps visible, roughly 3:1. Soft neutral daylight matching a pale blue fair-weather sky.
+Constraints: Actual transparent alpha background and translucent wisps, no blue sky rectangle, no horizon, no plane, no sun, no text, no icons, no illustration, no harsh outline. Only the cirrus formation.
+
+Stratocumulus generation prompt:
+Use case: photorealistic-natural.
+Asset type: transparent photographic stratocumulus cloud-bank sprite for layered sky animation.
+Primary request: One long low rolling stratocumulus cloud bank, seen from the side at flying altitude. Flattened soft base and several uneven softly rounded billows, small gaps between some lobes, gentle silver-white upper light and cool blue-gray shading underneath. Visually distinct from a tall cotton cumulus: much wider and flatter, atmospheric and diffuse at the ends.
+Composition: irregular asymmetrical wide strip, approximately 4:1, whole cloud bank visible. Soft daylight lit from upper right, naturally detailed water-vapor texture with wispy translucent edges.
+Constraints: Realistic photograph cutout with actual transparent background. No sky rectangle or backdrop, no horizon or ground, no airplanes, no sun, no text, no illustration, no sharp outline, no giant dark storm. Only the cloud bank.

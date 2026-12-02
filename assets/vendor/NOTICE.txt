@@ -1,0 +1,13 @@
+Leaflet 1.9.4
+Source: https://registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz
+License: leaflet/LICENSE (BSD 2-Clause)
+
+Lucide earth, x and plane icons
+Source: https://github.com/lucide-icons/lucide/tree/main/icons
+License: lucide/LICENSE (ISC, with additional MIT license notices)
+
+Country geometry: Natural Earth, 1:50m Admin 0 countries
+Source: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+Public domain: https://www.naturalearthdata.com/about/terms-of-use/
+Locally packaged as assets/travel-countries.js, with reduced properties and
+coordinates rounded to four decimal places. No remote tiles or API key required.

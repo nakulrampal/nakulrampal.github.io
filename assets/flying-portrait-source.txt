@@ -1,0 +1,23 @@
+Current asset: images/flying-original.png
+Byte-for-byte copy of the user's original photo. No AI editing or re-encoding.
+Hover warmth uses the photo-golden-hour SVG color filter referenced by CSS.
+Only per-channel RGB tone curves are applied, with no spatial or generative edits.
+The filter warms highlights and restores natural midtones without a sepia wash.
+Opening the photo shows the untouched original image.
+SHA-256: b323b66b47d61280ca8962eddf55d3438005ceda14c32b91f09a0371eaa97ca6
+
+Previous generated alternative: images/flying-golden-hour.webp
+Not used by the website: rejected because it altered instrument details.
+Generated using the built-in image generation tool, December 2, 2026.
+Input: user-provided cockpit photo, codex-clipboard-aea38c2a-8594-434a-a3dd-812510cd1b3f.png.
+Original homepage portrait is unchanged.
+Resized to 960 pixels wide and encoded as WebP for the website.
+
+Previous (rejected) edit prompt:
+Use case: lighting-weather.
+Asset type: edited personal photograph for a homepage portrait hover reveal.
+Input image: the provided cockpit photograph is the edit target.
+Primary request: Apply a tasteful, realistic sunrise / sunset golden-hour color grade to THIS SAME PHOTOGRAPH. Remove the strong cyan cast. Warm amber sunlight from the cockpit windows, softly peach-colored highlights, naturally warm skin, restrained cool shadows, gently rose-gold sky and a slightly warmer horizon over the existing water and city.
+Invariants: Preserve the person's exact identity, facial features, expression, face shape, hair, age, skin texture, clothing, headset, hands, pose, cockpit controls, instruments, papers, windows, skyline, composition and portrait framing. Do not retouch or reconstruct the face. This is a photographic lighting and color edit only.
+Style: subtle editorial golden-hour photograph, natural contrast and detailed shadows. Keep the face clearly visible, readable and not over-smoothed.
+Avoid: orange skin, sepia wash, heavy flare, added sun disc, fake clouds, extra objects, altered scenery, text, borders, vignettes, artificial HDR. Preserve the entire original composition. Opaque photograph, no transparency.

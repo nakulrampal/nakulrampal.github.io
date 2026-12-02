@@ -1,0 +1,11 @@
+Asset: images/flight-cloud.webp
+Generated with the built-in image generation tool, December 2, 2026.
+Transparent background, trimmed and resized to 800 pixels wide, encoded as WebP.
+Used only in the temporary flight animation, not in the user's portrait.
+
+Generation prompt:
+Use case: photorealistic-natural.
+Asset type: transparent cloud sprite for a brief airplane animation over a personal website.
+Primary request: One photorealistic, airy white cumulus cloud bank, with softly billowing tops and delicate pale blue-gray undersides. Natural soft daylight, detailed wisps and authentic vapor texture, no hard outlines.
+Composition: single wide cloud cluster, approximately 2.5:1 width to height, whole shape visible with generous feathered translucent edges. Bright upper surfaces and subtle blue-gray underside so it remains visible over a white webpage.
+Constraints: Genuine transparent background, naturally translucent outer wisps. No sky rectangle, no horizon, no ground, no sun, no airplanes, no text, no glow, no cast shadow outside the cloud. Not cartoon, not vector, not abstract gradient blobs. Only the cloud.
