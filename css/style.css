@@ -151,7 +151,8 @@ pre {
     outline-offset: 4px;
 }
 
-.profile-photo-link:focus-visible .profile-photo-flying {
+.profile-photo-link:not([role="button"]):focus-visible .profile-photo-flying,
+.profile-photo-link.is-photo-revealed .profile-photo-flying {
     opacity: 1;
 }
 

@@ -76,22 +76,28 @@
         });
     }
 
-    function startRipple(duration) {
+    function startRipple(duration, smooth) {
         if (!context || !fabric || !banner) return;
         const width = banner.getBoundingClientRect().width;
         const height = fabric.getBoundingClientRect().height;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const ratio = Math.min(window.devicePixelRatio || 1, smooth ? 1.5 : 2);
         const started = performance.now();
+        let lastPaint = -Infinity;
         canvas.width = Math.ceil(width * ratio);
         canvas.height = Math.ceil((height + 20) * ratio);
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
         function draw(now) {
             if (overlay.hidden || reducedMotion.matches) return;
+            if (smooth && now - lastPaint < 1000 / 30) {
+                rippleFrame = window.requestAnimationFrame(draw);
+                return;
+            }
+            lastPaint = now;
             if (fabric.complete && fabric.naturalWidth) {
                 context.clearRect(0, 0, width, height + 20);
                 const phase = (now - started) / 1000 * Math.PI * 3.6;
-                const gust = 1 + 0.65 * Math.pow(Math.sin((now - started) / duration * Math.PI * 4), 8);
+                const gust = smooth ? 0.7 : 1 + 0.65 * Math.pow(Math.sin((now - started) / duration * Math.PI * 4), 8);
                 // Waves travel toward the free edge; the tow-side spar stays fixed.
                 for (let x = 0; x < width; x += 2) {
                     const stripWidth = Math.min(2, width - x);
@@ -149,17 +155,19 @@
         }
 
         const duration = Math.max(5500, Math.min(9000, (window.innerWidth + width) * 6));
+        const smooth = window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
         const frames = [];
-        for (let step = 0; step <= 64; step++) {
-            const progress = step / 64;
+        const steps = smooth ? 1 : 64;
+        for (let step = 0; step <= steps; step++) {
+            const progress = step / steps;
             const gust = Math.pow(Math.sin(progress * Math.PI * 4), 8);
             const x = -width - 16 + progress * (window.innerWidth + width + 32);
-            const y = Math.sin(progress * Math.PI * 14) * 4 + Math.sin(progress * Math.PI * 34) * 2 + gust * Math.sin(progress * Math.PI * 54) * 7;
-            const bank = Math.sin(progress * Math.PI * 16) * 1.2 + gust * Math.sin(progress * Math.PI * 42) * 0.9;
+            const y = smooth ? 0 : Math.sin(progress * Math.PI * 14) * 4 + Math.sin(progress * Math.PI * 34) * 2 + gust * Math.sin(progress * Math.PI * 54) * 7;
+            const bank = smooth ? 0 : Math.sin(progress * Math.PI * 16) * 1.2 + gust * Math.sin(progress * Math.PI * 42) * 0.9;
             frames.push({ transform: "translate3d(" + x + "px, " + y + "px, 0) rotate(" + bank + "deg)", offset: progress });
         }
         startClouds(duration);
-        startRipple(duration);
+        startRipple(duration, smooth);
         flight = rig.animate(frames, {
             duration: duration,
             easing: "linear",
